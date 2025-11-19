@@ -26,7 +26,7 @@ let router = express.Router();
 /**
  * @swagger
  * tags:
- *   name: Tasks
+ *   name: Task
  *   description: Task Operations APIs
  */
 
@@ -125,8 +125,9 @@ router.get("/get-all-status", getAllStatusMasterHandler);
  *           type: string
  *           example: "JWT auth + validation"
  *         current_status_id:
- *           type: number
- *           example: 1
+ *           type: string
+ *           format: uuid
+ *           example: "bc3afe89-1cdc-44e0-a83c-aea828"
  *         priority:
  *           type: string
  *           enum: ["LOW","MEDIUM","HIGH","CRITICAL"]
@@ -204,7 +205,9 @@ router.get("/get-all-status", getAllStatusMasterHandler);
  *           type: string
  *           format: uuid
  *         new_status_id:
- *           type: number
+ *           type: string
+ *           format: uuid
+ *           example: "bc3afe89-1cdc-44e0-a83c-aea828"
  *         updated_by:
  *           type: string
  *           format: uuid

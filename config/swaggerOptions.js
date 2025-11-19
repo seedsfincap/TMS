@@ -1,4 +1,4 @@
-const { SERVER_PROTOTYPE, SERVER_HOST, SERVER_BASE_PATH, SERVER_STAGE, SERVER_PORT } = require('./ENV_CONFIG');
+const { SERVER_PROTOTYPE, SERVER_HOST, SERVER_BASE_PATH, SERVER_STAGE, SERVER_PORT, SWAGGER_DOCS_ENDPOINTS } = require('./ENV_CONFIG');
 const documentationRoutes = require('./swaggerApiRoutes');
 
 require('dotenv').config();
@@ -21,11 +21,11 @@ const swaggerDocOptions = (apiRoutes) => {
       openapi: '3.0.0',
       info: {
         title:
-          apiRoutes === 'task-system-api-docs'
+          apiRoutes === SWAGGER_DOCS_ENDPOINTS.task
             ? 'Task System API Documentation' : 'Internal Services API Documentation',
         version: '1.0.0',
         description:
-          apiRoutes === 'task-system-api-docs'
+          apiRoutes === SWAGGER_DOCS_ENDPOINTS.task
             ? 'Task System APIs – Manage tasks, assign, track, and prioritize tasks.'
             : 'Internal Services APIs – Manage internal services, users, roles, and permissions.',
           },

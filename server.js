@@ -1,5 +1,5 @@
 const DATABASE = require("./config/DATABASE");
-const { SERVER_PORT, SERVER_BASE_PATH } = require("./config/ENV_CONFIG");
+const { SERVER_PORT, SERVER_BASE_PATH, SWAGGER_DOCS_ENDPOINTS } = require("./config/ENV_CONFIG");
 const app = require("./src/routes/routes");
 const swaggerJsdoc = require('swagger-jsdoc');
 const swaggerUi = require('swagger-ui-express');
@@ -7,11 +7,11 @@ const { successResponse, errorResponse } = require("./src/utils/responseHandler"
 const swaggerDocOptions = require("./config/swaggerOptions");
 const { StatusCodes } = require('http-status-codes');
 
-const swaggerLOSDocs = swaggerJsdoc(swaggerDocOptions("task-system-api-docs"));
+const swaggerLOSDocs = swaggerJsdoc(swaggerDocOptions(SWAGGER_DOCS_ENDPOINTS.task));
 
 // Correct usage of swaggerUi
 app.use(
-  `${SERVER_BASE_PATH}/task-system-api-docs`,
+  `${SERVER_BASE_PATH}/${SWAGGER_DOCS_ENDPOINTS.task}`,
   swaggerUi.serve,
   swaggerUi.setup(swaggerLOSDocs)
 );
@@ -46,6 +46,7 @@ app.get("/health-check", async (req, res) => {
   }
 });
 
+
 // Start server
 async function startServer() {
   try {
@@ -55,7 +56,7 @@ async function startServer() {
 
     app.listen(SERVER_PORT, () => {
       console.log(`Server running on port ${SERVER_PORT}`);
-      console.log(`Swagger UI available at http://localhost:${SERVER_PORT}/${SERVER_BASE_PATH}/task-system`);
+      console.log(`Swagger UI available at http://localhost:${SERVER_PORT}${SERVER_BASE_PATH}/${SWAGGER_DOCS_ENDPOINTS.task}`);
     });
   } catch (error) {
     console.error("Failed to start server:", error);

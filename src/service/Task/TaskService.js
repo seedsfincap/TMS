@@ -49,7 +49,7 @@ const createNewTaskWithValidation = async (data) => {
       if (!parentTask) throw new Error("Parent task not found");
     }
 
-    const status = await TaskStatus.findOne({ where: { order_no: current_status_id } });
+    const status = await TaskStatus.findOne({ where: { status_id: current_status_id } });
     if (!status) throw new Error("Invalid current status");
 
     const user = await TeamUser.findOne({ where: { team_user_id: created_by } });

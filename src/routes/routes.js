@@ -22,12 +22,11 @@ app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, '../public')));
 
 
-let taskRoutes = require('../routes/Task/TaskRoutes');
 const { SERVER_BASE_PATH } = require('../../config/ENV_CONFIG');
 
 
-app.use(`${SERVER_BASE_PATH}/task`, taskRoutes);
-
+app.use(`${SERVER_BASE_PATH}/task`, require('./Task/TaskRoutes'));
+app.use(`${SERVER_BASE_PATH}/team`, require('./User/UserRoutes'));
 
 app.use(errorHandler);
 module.exports = app;

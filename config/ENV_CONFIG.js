@@ -3,6 +3,10 @@
 require('dotenv').config();
 
 
+let swaggerDocsEndpoints = Object.fromEntries(
+    process.env.SWAGGER_DOCS_ENDPOINTS.split(",").map((item) => item.split(":"))
+);
+
 const requiredEnv = [
   'DATABASE_NAME',
   'DATABASE_USER',
@@ -34,5 +38,6 @@ module.exports = {
   DATABASE_DIALECT: process.env.DATABASE_DIALECT,
   DATABASE_PORT: process.env.DATABASE_PORT,
   REQUEST_TIME_IN_MS: process.env.REQUEST_TIME_IN_MS,
-  REQUEST_RATE_LIMIT: process.env.REQUEST_RATE_LIMIT
+  REQUEST_RATE_LIMIT: process.env.REQUEST_RATE_LIMIT,
+  SWAGGER_DOCS_ENDPOINTS: swaggerDocsEndpoints
 };
